@@ -1,0 +1,203 @@
+@baseUrl = http://localhost:5000
+@token = REPLACE_WITH_TOKEN
+
+### Health
+GET {{baseUrl}}/health
+Accept: application/json
+
+### Get Products
+GET {{baseUrl}}/api/products
+Accept: application/json
+
+### Get Categories
+GET {{baseUrl}}/api/categories
+Accept: application/json
+
+### Register User
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "test@example1.com",
+  "phone": "9876543210",
+  "password": "password1234",
+  "confirmPassword": "password1234"
+}
+
+### Login User
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@example1.com",
+  "password": "password1234"
+}
+
+### After running Login User, copy the returned token into @token above.
+### Public routes work without @token.
+### Routes below this line need a signed-in user token.
+
+### Get Profile
+GET {{baseUrl}}/api/auth/profile
+Accept: application/json
+Authorization: Bearer {{{token}}}
+
+### Update Profile
+PUT {{baseUrl}}/api/auth/profile
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Updated User",
+  "phone": "9999999999",
+  "address": {
+    "street": "123 Main St",
+    "city": "Bhopal",
+    "state": "MP",
+    "zip": "462001",
+    "country": "India"
+  }
+}
+
+### Create Category
+### Category routes require an admin token (a normal user token will return 403)
+POST {{baseUrl}}/api/categories
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Electronics",
+  "description": "All electronic items"
+}
+
+### Update Category
+PUT {{baseUrl}}/api/categories/CATEGORY_ID
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Electronics and Gadgets",
+  "description": "Updated description"
+}
+
+### Delete Category
+DELETE {{baseUrl}}/api/categories/CATEGORY_ID
+Authorization: Bearer {{token}}
+
+### Create Product
+### Product routes require an admin token (a normal user token will return 403)
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Phone",
+  "sku": "PH001",
+  "description": "Smart phone",
+  "category": "CATEGORY_ID",
+  "price": 15000,
+  "stock": 10,
+  "images": ["https://example.com/phone.jpg"]
+}
+
+### Update Product
+PUT {{baseUrl}}/api/products/PRODUCT_ID
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "price": 14000,
+  "stock": 15
+}
+
+### Delete Product
+DELETE {{baseUrl}}/api/products/PRODUCT_ID
+Authorization: Bearer {{token}}
+
+### Create Order
+### Order routes require a signed-in user token
+POST {{baseUrl}}/api/orders
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "items": [
+    {
+      "productId": "PRODUCT_ID",
+      "quantity": 1
+    }
+  ],
+  "shippingAddress": {
+    "street": "123 Main St",
+    "city": "Bhopal",
+    "state": "MP",
+    "zip": "462001",
+    "country": "India"
+  },
+  "paymentMethod": "cod",
+  "email": "test@example.com"
+}
+
+### Get My Orders
+GET {{baseUrl}}/api/orders/user/my-orders
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Get Order By ID
+GET {{baseUrl}}/api/orders/ORDER_ID
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Update Order Status
+PUT {{baseUrl}}/api/orders/ORDER_ID/status
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "status": "processing"
+}
+
+### Get All Orders (Admin)
+### Admin only - normal user token will return 403
+GET {{baseUrl}}/api/orders
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### ------------------------
+### Queue Endpoints
+### ------------------------
+
+### Get Available Queue Tasks (public)
+GET {{baseUrl}}/api/queue/tasks
+Accept: application/json
+
+### Enqueue Task (signed-in user)
+POST {{baseUrl}}/api/queue/enqueue
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "taskName": "generateInventoryReport",
+  "data": {
+    "triggeredBy": "manual"
+  }
+}
+
+### Get Job Status (signed-in user)
+GET {{baseUrl}}/api/queue/job/JOB_ID
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Get Queue Stats (admin)
+GET {{baseUrl}}/api/queue/stats
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Retry Job (admin)
+POST {{baseUrl}}/api/queue/job/JOB_ID/retry
+Authorization: Bearer {{token}}
+
+### Delete Job (admin)
+DELETE {{baseUrl}}/api/queue/job/JOB_ID
+Authorization: Bearer {{token}}

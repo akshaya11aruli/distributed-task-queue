@@ -1,0 +1,44 @@
+{
+  "name": "shitaks-server",
+  "version": "1.0.0",
+  "description": "Shitaks E-commerce Platform - MERN Backend with Distributed Task Queue",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "worker": "node workers/queueWorker.js",
+    "dev:worker": "nodemon workers/queueWorker.js",
+    "dev:all": "concurrently \"npm run dev\" \"npm run dev:worker\"",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f"
+  },
+  "keywords": [
+    "mern",
+    "ecommerce",
+    "distributed-queue",
+    "bullmq",
+    "redis"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "bullmq": "^5.5.4",
+    "claude": "^0.1.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.18.2",
+    "express-async-errors": "^3.1.1",
+    "ioredis": "^5.3.5",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.1.1",
+    "multer": "^1.4.5-lts.1",
+    "nodemailer": "^6.9.9"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "nodemon": "^3.1.0"
+  }
+}
